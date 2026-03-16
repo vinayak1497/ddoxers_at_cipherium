@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardianAI - Digital Health Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0051ff",
+            "safety-mint": "#00D1A0",
+            "trust-blue": "#0052FF",
+            "background-light": "#f5f6f8",
+            "background-dark": "#0f1523"
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            "2xl": "1rem",
+            full: "9999px"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .glass-icon {
+      background: rgba(0, 81, 255, 0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 81, 255, 0.2);
+    }
+    .gauge-gradient {
+      background: conic-gradient(from 180deg at 50% 50%, #00D1A0 0deg, #0051ff 280deg, #e2e8f0 280deg);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-12 py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-8">
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center size-10 bg-primary rounded-xl text-white">
+              <span class="material-symbols-outlined text-2xl">shield_with_heart</span>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">GuardianAI</h2>
+          </div>
+          <nav class="hidden md:flex items-center gap-6">
+            <a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="command-center.html">Command Center</a>
+            <a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="behavioral-intelligence.html">Behavioral</a>
+            <a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="coaching-simulation-lab.html">Simulation Lab</a>
+            <a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors" href="incident-response-emergency-room.html">Emergency Room</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4 flex-1 justify-end">
+          <a href="index.html" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-semibold">All Modules</a>
+          <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors relative">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-800"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full p-6 lg:p-12">
+      <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-2">Digital Health Command Center</h1>
+          <p class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+            <span class="size-2 bg-safety-mint rounded-full animate-pulse"></span>
+            Real-time protection active for <strong>user_8829</strong>
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <button class="px-6 py-2.5 bg-primary text-white rounded-xl font-semibold flex items-center gap-2 hover:bg-primary/90 transition-shadow shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-xl">bolt</span>
+            Quick Scan
+          </button>
+          <button class="px-6 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-semibold flex items-center gap-2 hover:bg-slate-50 transition-colors">
+            <span class="material-symbols-outlined text-xl">settings</span>
+            Config
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6 lg:gap-8">
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-8">Personal Security Score</h3>
+            <div class="relative size-56 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full gauge-gradient opacity-20"></div>
+              <div class="absolute inset-4 rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center shadow-inner">
+                <span class="text-5xl font-black text-slate-900 dark:text-white">88</span>
+                <span class="text-sm font-medium text-slate-400 uppercase tracking-widest">Optimal</span>
+              </div>
+              <svg class="absolute inset-0 size-full -rotate-90">
+                <circle class="text-slate-100 dark:text-slate-800" cx="112" cy="112" fill="none" r="100" stroke="currentColor" stroke-dasharray="628" stroke-dashoffset="0" stroke-width="12"></circle>
+                <circle cx="112" cy="112" fill="none" r="100" stroke="url(#gradient)" stroke-dasharray="628" stroke-dashoffset="75" stroke-linecap="round" stroke-width="12"></circle>
+                <defs>
+                  <linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                    <stop offset="0%" stop-color="#00D1A0"></stop>
+                    <stop offset="100%" stop-color="#0051ff"></stop>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-6 text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Your digital fortress is stronger than 92% of users in your region.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-bold text-slate-800 dark:text-slate-200">Risk Profile</h3>
+              <span class="px-2 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-bold rounded">ACTION REQUIRED</span>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer group">
+                <div class="glass-icon size-10 rounded-lg flex items-center justify-center text-primary"><span class="material-symbols-outlined">password</span></div>
+                <div class="flex-1"><p class="text-sm font-semibold">Weak Passwords</p><p class="text-xs text-slate-500">12 reused credentials found</p></div>
+              </div>
+              <div class="flex items-start gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer group">
+                <div class="glass-icon size-10 rounded-lg flex items-center justify-center text-red-500 bg-red-500/10 border-red-500/20"><span class="material-symbols-outlined">public_off</span></div>
+                <div class="flex-1"><p class="text-sm font-semibold">Leaked Emails</p><p class="text-xs text-slate-500">2 mentions in Dark Web leaks</p></div>
+              </div>
+              <div class="flex items-start gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer group">
+                <div class="glass-icon size-10 rounded-lg flex items-center justify-center text-amber-500 bg-amber-500/10 border-amber-500/20"><span class="material-symbols-outlined">router</span></div>
+                <div class="flex-1"><p class="text-sm font-semibold">Outdated Firmware</p><p class="text-xs text-slate-500">Home Router (v2.0.1) vulnerable</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-8">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-full">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
+              <div class="flex items-center gap-3">
+                <div class="size-10 rounded-full bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined">mark_email_read</span></div>
+                <div><h3 class="font-bold text-slate-800 dark:text-slate-200 leading-none">Live Inbox Sentry</h3><p class="text-xs text-slate-500 mt-1">Scanning incoming traffic in real-time</p></div>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-1 bg-safety-mint/10 text-safety-mint rounded-full text-xs font-bold ring-1 ring-safety-mint/20">
+                <span class="size-1.5 bg-safety-mint rounded-full animate-ping"></span> PROTECTING
+              </div>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">
+                    <th class="px-6 py-4">Sender &amp; Subject</th>
+                    <th class="px-6 py-4">Status</th>
+                    <th class="px-6 py-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-6 py-4"><div class="flex flex-col"><span class="text-sm font-semibold">noreply@account-verify.net</span><span class="text-xs text-slate-500">Urgent: Unusual login detected...</span></div></td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-bold w-fit"><span class="material-symbols-outlined text-sm">dangerous</span>THREAT DETECTED</div></td>
+                    <td class="px-6 py-4"><div class="flex justify-end gap-2"><button class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"><span class="material-symbols-outlined">psychology</span></button><button class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"><span class="material-symbols-outlined">analytics</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-6 py-4"><div class="flex flex-col"><span class="text-sm font-semibold">amazon-support@ship.info</span><span class="text-xs text-slate-500">Your order #99201 has been delayed</span></div></td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-bold w-fit italic"><span class="material-symbols-outlined text-sm animate-spin">sync</span>ANALYZING...</div></td>
+                    <td class="px-6 py-4"><div class="flex justify-end gap-2 opacity-50 cursor-not-allowed"><button class="p-2 text-slate-400"><span class="material-symbols-outlined">psychology</span></button><button class="p-2 text-slate-400"><span class="material-symbols-outlined">analytics</span></button></div></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-6 py-4"><div class="flex flex-col"><span class="text-sm font-semibold">newsletter@techcrunch.com</span><span class="text-xs text-slate-500">The Daily Crunch: AI Regulation...</span></div></td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-safety-mint/10 text-safety-mint text-xs font-bold w-fit"><span class="material-symbols-outlined text-sm">verified_user</span>SAFE</div></td>
+                    <td class="px-6 py-4 text-right"><button class="px-3 py-1 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg">View Details</button></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-6 py-4"><div class="flex flex-col"><span class="text-sm font-semibold">hr@corporation.com</span><span class="text-xs text-slate-500">Meeting Invite: Q4 Roadmap Sync</span></div></td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-2 px-3 py-1 rounded-lg bg-safety-mint/10 text-safety-mint text-xs font-bold w-fit"><span class="material-symbols-outlined text-sm">verified_user</span>SAFE</div></td>
+                    <td class="px-6 py-4 text-right"><button class="px-3 py-1 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg">View Details</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-6 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-4">
+              <button class="flex items-center justify-center gap-2 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold">View Technical Report</button>
+              <button class="flex items-center justify-center gap-2 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold">Coach's Explanation</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 rounded-2xl p-6 flex items-center gap-5">
+            <div class="glass-icon size-12 rounded-xl flex items-center justify-center text-primary"><span class="material-symbols-outlined text-3xl">terminal</span></div>
+            <div><p class="text-xs font-bold text-primary uppercase tracking-widest">Active Firewall</p><p class="text-xl font-bold">1.2GB Filtered</p><p class="text-sm text-slate-500">No anomalies detected today</p></div>
+          </div>
+          <div class="bg-safety-mint/5 dark:bg-safety-mint/10 border border-safety-mint/10 dark:border-safety-mint/20 rounded-2xl p-6 flex items-center gap-5">
+            <div class="glass-icon size-12 rounded-xl flex items-center justify-center text-safety-mint" style="background: rgba(0, 209, 160, 0.1); border-color: rgba(0, 209, 160, 0.2);"><span class="material-symbols-outlined text-3xl">key</span></div>
+            <div><p class="text-xs font-bold text-safety-mint uppercase tracking-widest">Vault Health</p><p class="text-xl font-bold">AES-256 Active</p><p class="text-sm text-slate-500">Last backup: 22 mins ago</p></div>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 flex items-center gap-5">
+            <div class="glass-icon size-12 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-400" style="background: rgba(100, 116, 139, 0.1); border-color: rgba(100, 116, 139, 0.2);"><span class="material-symbols-outlined text-3xl">devices</span></div>
+            <div><p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Connected</p><p class="text-xl font-bold">5 Active Devices</p><p class="text-sm text-slate-500">All running latest firmware</p></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-auto py-10 px-6 lg:px-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">verified</span><span class="text-sm font-bold text-slate-700 dark:text-slate-300">GuardianAI Enterprise Security Suite</span></div>
+        <div class="flex gap-8 text-sm text-slate-500 dark:text-slate-400">
+          <a class="hover:text-primary" href="behavioral-intelligence.html">Behavioral</a>
+          <a class="hover:text-primary" href="coaching-simulation-lab.html">Training</a>
+          <a class="hover:text-primary" href="incident-response-emergency-room.html">Emergency</a>
+        </div>
+        <p class="text-xs text-slate-400">© 2026 GuardianAI Core. v4.2.0-stable</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

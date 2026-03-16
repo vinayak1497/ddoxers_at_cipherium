@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardianAI - Behavioral Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0051ff",
+            "safety-mint": "#00D1A0",
+            "background-light": "#f5f6f8",
+            "background-dark": "#0f1523"
+          },
+          fontFamily: { display: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .glass-icon { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2); }
+    .anomaly-glow { filter: drop-shadow(0 0 8px rgba(0, 81, 255, 0.6)); }
+    .chart-container svg { overflow: visible; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+  <div class="layout-container flex flex-col h-full">
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 lg:px-12 py-4">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-10">
+          <div class="flex items-center gap-2">
+            <div class="bg-primary p-1.5 rounded-lg text-white"><span class="material-symbols-outlined text-2xl">shield_person</span></div>
+            <h2 class="text-xl font-bold tracking-tight">GuardianAI</h2>
+          </div>
+          <nav class="hidden md:flex items-center gap-8">
+            <a class="text-slate-500 hover:text-primary transition-colors text-sm font-semibold" href="command-center.html">Dashboard</a>
+            <a class="text-primary border-b-2 border-primary pb-1 text-sm font-semibold" href="behavioral-intelligence.html">Behavioral</a>
+            <a class="text-slate-500 hover:text-primary transition-colors text-sm font-semibold" href="coaching-simulation-lab.html">Training</a>
+            <a class="text-slate-500 hover:text-primary transition-colors text-sm font-semibold" href="incident-response-emergency-room.html">Emergency</a>
+          </nav>
+        </div>
+        <a href="index.html" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-semibold">All Modules</a>
+      </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto w-full px-6 lg:px-12 py-8">
+      <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="grid-span-12">
+          <div class="flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs mb-2"><span class="material-symbols-outlined text-sm">monitoring</span>Real-time Monitoring</div>
+          <h1 class="text-4xl font-black tracking-tight mb-2">Behavioral Intelligence</h1>
+          <p class="text-slate-500 dark:text-slate-400 max-w-2xl text-lg">AI-powered analysis of network flows, detecting deviation from historical baselines and identifying emerging threats.</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-lg font-semibold">Export Report</button>
+          <button class="flex items-center gap-2 bg-primary text-white px-6 py-2 rounded-lg font-semibold shadow-lg shadow-primary/20">Refresh Baseline</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"><p class="text-slate-500 text-sm">System Baseline</p><p class="text-3xl font-bold mt-2">98.2%</p></div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"><p class="text-slate-500 text-sm">Anomalies Detected</p><p class="text-3xl font-bold mt-2">04</p></div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"><p class="text-slate-500 text-sm">Active Endpoints</p><p class="text-3xl font-bold mt-2">1,248</p></div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"><p class="text-slate-500 text-sm">Current Throughput</p><p class="text-3xl font-bold mt-2">2.4 GB/s</p></div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-12 lg:col-span-8 bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <h3 class="text-xl font-bold">Activity Baseline vs. Current Flow</h3>
+              <p class="text-slate-500 text-sm">Visualizing data packet frequency over the last 24 hours</p>
+            </div>
+          </div>
+          <div class="h-80 w-full chart-container">
+            <svg class="w-full h-full" viewBox="0 0 1000 300">
+              <path d="M0,200 Q100,180 200,210 T400,190 T600,220 T800,180 T1000,200" fill="none" opacity="0.5" stroke="#cbd5e1" stroke-dasharray="8 4" stroke-width="2"></path>
+              <path d="M0,205 Q100,185 200,215 T350,200 L380,50 L410,210 T600,225 T750,210 L780,100 L810,190 T1000,205" fill="none" stroke="#0051ff" stroke-linecap="round" stroke-width="4"></path>
+              <path d="M0,205 Q100,185 200,215 T350,200 L380,50 L410,210 T600,225 T750,210 L780,100 L810,190 T1000,205 V300 H0 Z" fill="url(#blueGradient)" opacity="0.1"></path>
+              <g class="anomaly-glow"><circle class="animate-pulse" cx="380" cy="50" fill="#0051ff" r="10"></circle><circle cx="380" cy="50" fill="#0051ff" opacity="0.2" r="20"></circle><text class="fill-primary font-bold text-sm" x="395" y="45">Data Spike (4.2GB)</text></g>
+              <g class="anomaly-glow"><circle cx="780" cy="100" fill="#00D1A0" r="10"></circle><circle cx="780" cy="100" fill="#00D1A0" opacity="0.2" r="20"></circle><text class="fill-safety-mint font-bold text-sm" x="795" y="95">Unrecognized IP</text></g>
+              <defs><linearGradient id="blueGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#0051ff"></stop><stop offset="100%" stop-color="#0051ff" stop-opacity="0"></stop></linearGradient></defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+          <div class="bg-gradient-to-br from-primary/5 to-safety-mint/5 dark:from-primary/10 dark:to-safety-mint/10 p-6 rounded-xl border border-primary/20 shadow-lg relative overflow-hidden">
+            <h3 class="font-bold text-lg mb-4">Help me understand this</h3>
+            <div class="space-y-4 text-sm">
+              <div class="bg-white/60 dark:bg-slate-800/60 p-4 rounded-lg border border-white/40 dark:border-slate-700/40">
+                <p class="font-semibold mb-2">Analysis Summary:</p>
+                <p class="text-slate-600 dark:text-slate-400">A significant data spike was detected at 09:24 AM from unauthorized workstation 192.168.1.45.</p>
+              </div>
+              <button class="w-full bg-primary text-white py-3 rounded-lg font-bold">Isolate IP 192.168.1.45</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h4 class="font-bold mb-4">Recent Incident Log</h4>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between"><span>14:22 New IP Attempt</span><span class="text-slate-500">denied</span></div>
+              <div class="flex justify-between"><span>12:10 Flow Rerouted</span><span class="text-slate-500">done</span></div>
+              <div class="flex justify-between"><span>10:05 Baseline Update</span><span class="text-slate-500">done</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-12">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold">Identified Anomalies</h2>
+          <div class="flex gap-2 text-xs font-bold">
+            <span class="px-3 py-1 bg-primary text-white rounded-full">Critical (2)</span>
+            <span class="px-3 py-1 bg-slate-200 dark:bg-slate-800 rounded-full text-slate-600 dark:text-slate-400">Warning (1)</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+            <h4 class="font-bold">Lateral Movement Pattern</h4>
+            <p class="text-xs text-slate-500 mt-1">Source: HR-Laptop-04 • Dest: Fin-Server-01</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-4">Uncharacteristic hopping detected between non-adjacent network zones.</p>
+            <div class="mt-5 flex gap-2"><button class="px-4 py-1.5 rounded-lg border text-xs font-bold">Analyze</button><button class="px-4 py-1.5 rounded-lg bg-primary text-white text-xs font-bold">Remediate</button></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+            <h4 class="font-bold">Encrypted Tunneling</h4>
+            <p class="text-xs text-slate-500 mt-1">Type: HTTPS Proxy • Dest: dev.null.ru</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-4">High-entropy payload detected inside an SSL stream to a rare domain.</p>
+            <div class="mt-5 flex gap-2"><button class="px-4 py-1.5 rounded-lg border text-xs font-bold">Analyze</button><button class="px-4 py-1.5 rounded-lg bg-primary text-white text-xs font-bold">Remediate</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark py-6 px-12">
+      <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-slate-500">GuardianAI Behavioral Module v2.4.0</p>
+        <div class="flex gap-8 text-sm font-medium text-slate-400">
+          <a class="hover:text-primary" href="command-center.html">Command Center</a>
+          <a class="hover:text-primary" href="coaching-simulation-lab.html">Training</a>
+          <a class="hover:text-primary" href="incident-response-emergency-room.html">Emergency</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
